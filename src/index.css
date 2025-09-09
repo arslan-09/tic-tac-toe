@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tic-Tac-Toe Gaming Design System */
+
+@layer base {
+  :root {
+    /* Gaming color palette */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 240 5% 6%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Game accent colors */
+    --primary: 193 100% 60%; /* Cyan */
+    --primary-foreground: 240 10% 3.9%;
+    
+    --secondary: 270 95% 75%; /* Purple */
+    --secondary-foreground: 240 10% 3.9%;
+    
+    --muted: 240 5% 6%;
+    --muted-foreground: 240 5% 64.9%;
+    
+    --accent: 270 95% 75%;
+    --accent-foreground: 240 10% 3.9%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 240 6% 10%;
+    --input: 240 6% 10%;
+    --ring: 193 100% 60%;
+    
+    --radius: 0.75rem;
+    
+    /* Game-specific colors */
+    --game-x: 193 100% 60%; /* Cyan for X */
+    --game-o: 270 95% 75%; /* Purple for O */
+    --game-board: 240 5% 6%;
+    --game-cell: 240 6% 10%;
+    --game-cell-hover: 240 8% 15%;
+    --game-win-glow: 193 100% 60%;
+    
+    /* Gradients */
+    --gradient-bg: linear-gradient(135deg, hsl(240 10% 3.9%), hsl(240 8% 6%));
+    --gradient-button: linear-gradient(135deg, hsl(193 100% 60%), hsl(193 100% 50%));
+    --gradient-purple: linear-gradient(135deg, hsl(270 95% 75%), hsl(270 95% 65%));
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .game-cell {
+    @apply w-20 h-20 md:w-24 md:h-24 bg-[hsl(var(--game-cell))] border-2 border-[hsl(var(--border))] 
+           rounded-xl flex items-center justify-center text-4xl md:text-5xl font-bold
+           transition-all duration-300 cursor-pointer hover:bg-[hsl(var(--game-cell-hover))]
+           hover:border-[hsl(var(--ring))] hover:shadow-lg hover:scale-105;
+  }
+  
+  .game-cell.winning {
+    @apply bg-[hsl(var(--game-win-glow))] bg-opacity-20 border-[hsl(var(--game-win-glow))] 
+           shadow-[0_0_20px_hsl(var(--game-win-glow))];
+    animation: pulse-glow 1s ease-in-out infinite alternate;
+  }
+  
+  .game-x {
+    @apply text-[hsl(var(--game-x))];
+    text-shadow: 0 0 10px hsl(var(--game-x));
+  }
+  
+  .game-o {
+    @apply text-[hsl(var(--game-o))];
+    text-shadow: 0 0 10px hsl(var(--game-o));
+  }
+  
+  .game-button {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 
+           transform hover:scale-105 active:scale-95;
+  }
+  
+  .game-button-primary {
+    @apply game-button bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--primary))] 
+           text-[hsl(var(--primary-foreground))] hover:shadow-lg 
+           hover:shadow-[hsl(var(--primary))]/25;
+  }
+  
+  .game-button-secondary {
+    @apply game-button bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--secondary))] 
+           text-[hsl(var(--secondary-foreground))] hover:shadow-lg 
+           hover:shadow-[hsl(var(--secondary))]/25;
+  }
+  
+  .game-button-outline {
+    @apply game-button border-2 border-[hsl(var(--border))] bg-[hsl(var(--card))] 
+           text-[hsl(var(--foreground))] hover:border-[hsl(var(--ring))] 
+           hover:bg-[hsl(var(--muted))];
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-glow {
+    0% { box-shadow: 0 0 20px hsl(var(--game-win-glow)); }
+    100% { box-shadow: 0 0 30px hsl(var(--game-win-glow)), 0 0 40px hsl(var(--game-win-glow)); }
+  }
+  
+  @keyframes bounce-in {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  @keyframes slide-in-down {
+    0% { transform: translateY(-100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  .animate-bounce-in {
+    animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .animate-slide-in-down {
+    animation: slide-in-down 0.3s ease-out;
+  }
+}
